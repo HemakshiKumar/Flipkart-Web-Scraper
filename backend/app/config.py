@@ -29,6 +29,7 @@ REPO_ROOT = BACKEND_ROOT.parent
 # markup, override them through the FLIPKART_SELECTORS environment variable
 # (JSON object) instead of editing the scraper.
 # --------------------------------------------------------------------------
+'''
 DEFAULT_SELECTORS: dict[str, dict[str, str]] = {
     # search results page -> product links
     "product_link": {"tag": "a", "class": "wjcEIp"},
@@ -39,6 +40,17 @@ DEFAULT_SELECTORS: dict[str, dict[str, str]] = {
     "details": {"tag": "li", "class": "_7eSDEz"},
     "return_policy": {"tag": "li", "class": "_1u+DIo"},
     "review_count": {"tag": "span", "class": "Wphh3N"},
+}'''
+DEFAULT_SELECTORS: dict[str, dict[str, str]] = {
+    # search results page -> product links (24 unique matches on the sample page)
+    "product_link": {"tag": "a", "class": "k7wcnx"},
+    # product detail page -> fields
+    "title": {"tag": "h1", "class": "v1zwn27"},              # only one <h1> on the page
+    "price": {"tag": "div", "class": "v1zwn20"},             # 1 match: "₹79,900"
+    "rating": {"tag": "div", "class": "css-146c3p1"},        # FIRST match = "4.6"
+    "review_count": {"tag": "div", "class": "css-146c3p1"},  # SECOND match = "| 4,401"
+    "details": {"tag": "div", "class": "_1psv1zedx"},        # 5 highlight lines ("Store upto 3000 photos", ...)
+    "return_policy": {"tag": "a", "class": "_1psv1ze36"},    # "7-day brand support" badge
 }
 
 
